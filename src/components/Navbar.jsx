@@ -3,7 +3,7 @@ const L=[['/','Home'],['/about','About Us'],['/services','Services'],['/mehendi'
 export default function Navbar(){const [sc,setSc]=useState(false),[open,setOpen]=useState(false);
  useEffect(()=>{const f=()=>setSc(scrollY>30);f();addEventListener('scroll',f,{passive:true});return()=>removeEventListener('scroll',f)},[]);
  return <nav className={'nav'+(sc?' sc':'')} aria-label="Main"><div className="wrap in">
-<Link to="/" className="brand"><img src="/logo.jpg" alt="Maithili Makeup Artist logo"/><span>Maithili Makeup Artist</span></Link>  <div className={'links'+(open?' open':'')} onClick={()=>setOpen(false)}>
+<Link to="/" className="brand"><img src="/logo.jpg" alt="Maithili Makeup Artist logo"/><span>MaithiliMakeupArtist</span></Link>  <div className={'links'+(open?' open':'')} onClick={()=>setOpen(false)}>
    {L.map(([to,t])=><NavLink key={to} to={to} end={to==='/'} className={({isActive})=>isActive?'on':''}>{t}</NavLink>)}
    <a href={SITE.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">Instagram</a>
    <a href={quickWa('your services')} target="_blank" rel="noreferrer" aria-label="WhatsApp">WhatsApp</a>
