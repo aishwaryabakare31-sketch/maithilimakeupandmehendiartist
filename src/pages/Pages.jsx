@@ -37,8 +37,15 @@ export function Services({only}){const {cat}=useParams();const id=only||cat;cons
   {c.items.map(it=><motion.div key={it} {...rv} className="glass card"><h3>{it}</h3><p style={{margin:'6px 0 14px',fontSize:'.9rem'}}>Price on request</p>
    <Link className="btn btn-gold" to={`/booking?service=${encodeURIComponent(it)}&cat=${c.id}`}>Book</Link> <a className="btn btn-line" href={quickWa(it)} target="_blank" rel="noreferrer">WhatsApp</a></motion.div>)}</div></div>)}</div></section>;}
 
-export function Gallery(){return <section className="sec pt"><div className="wrap"><Head e="Portfolio" t="Gallery" s="Photos are uploaded by Maithili from the admin panel (stage 2). Nothing is hard-coded here."/>
- <Empty what="No photos yet. Once the backend and admin panel are connected, uploaded images appear here automatically, filtered by category."/></div></section>;}
+const PHOTOS=Object.entries(import.meta.glob('../assets/gallery/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',{eager:true,query:'?url',import:'default'})).sort(([a],[b])=>a.localeCompare(b)).map(([p,url])=>{const parts=p.split('/assets/gallery/')[1].split('/');return {url,cat:parts.length>1?parts[0]:'Gallery'};});
+export function Gallery(){const [cat,setCat]=useState('');const [open,setOpen]=useState(null);
+ const cats=[...new Set(PHOTOS.map(p=>p.cat))];const list=PHOTOS.filter(p=>!cat||p.cat===cat);
+ return <section className="sec pt"><div className="wrap"><Head e="Portfolio" t="Gallery" s="A look at real work by Maithili."/>
+ {PHOTOS.length===0?<Empty what="Photos will be added soon."/>:<>
+ <div className="chips gchips"><button className="chip" aria-pressed={!cat} onClick={()=>setCat('')}>All</button>{cats.map(c=><button key={c} className="chip" aria-pressed={cat===c} onClick={()=>setCat(c)}>{c}</button>)}</div>
+ <div className="gGrid">{list.map((p,i)=><figure key={p.url} onClick={()=>setOpen(i)}><img src={p.url} alt={p.cat} loading="lazy"/></figure>)}</div></>}
+ {open!==null&&list[open]&&<div className="lbx" onClick={()=>setOpen(null)}><img src={list[open].url} alt={list[open].cat}/></div>}
+ </div></section>;}
 
 const need=['name','mobile','category','date','time','location','type'];
 export function Booking(){const q=new URLSearchParams(location.search);const [f,setF]=useState({name:'',mobile:'',whatsapp:'',email:'',category:q.get('cat')||'',service:q.get('service')||'',date:'',time:'',location:'',type:'Parlour Visit',people:'',event:'',notes:''});
